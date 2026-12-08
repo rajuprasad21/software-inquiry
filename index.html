@@ -1,305 +1,258 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Software Production Inquiry</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="Tell us about your software project. Share your requirements and receive a response within 24–48 hours.">
+  <title>Software Project Inquiry</title>
   <style>
     :root {
-      --primary: #2563eb;
-      --primary-dark: #1d4ed8;
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --success: #16a34a;
-      --error: #dc2626;
+      --ink: #172033;
+      --muted: #667085;
+      --line: #e5e9f0;
+      --paper: #ffffff;
+      --canvas: #f4f6fa;
+      --navy: #101827;
+      --blue: #315efb;
+      --blue-dark: #2448d8;
+      --green-bg: #ecfdf3;
+      --green: #067647;
+      --amber-bg: #fffaeb;
+      --amber: #93370d;
+      --red-bg: #fef3f2;
+      --red: #b42318;
+      --radius: 18px;
     }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
+    * { box-sizing: border-box; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
+      margin: 0;
       min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
+      padding: 38px 18px;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 8%, rgba(49,94,251,.09), transparent 28rem),
+        radial-gradient(circle at 90% 92%, rgba(17,153,142,.07), transparent 25rem),
+        var(--canvas);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55;
     }
-
-    .container {
-      width: 100%;
-      max-width: 640px;
-    }
-
-    .card {
-      background: var(--card);
-      border-radius: 16px;
-      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
-      padding: 40px;
-      border: 1px solid var(--border);
-    }
-
-    h1 {
-      font-size: 1.75rem;
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
-
-    .subtitle {
-      color: var(--muted);
-      margin-bottom: 32px;
-      font-size: 1rem;
-    }
-
-    .form-group {
-      margin-bottom: 20px;
-    }
-
-    label {
-      display: block;
-      font-weight: 500;
-      margin-bottom: 6px;
-      font-size: 0.9rem;
-    }
-
-    .required::after {
-      content: " *";
-      color: var(--error);
-    }
-
+    .shell { width: min(100%, 790px); margin: 0 auto; }
+    .topline { display:flex; align-items:center; gap:10px; margin: 0 0 18px 4px; color:#475467; font-size:13px; font-weight:650; letter-spacing:.04em; text-transform:uppercase; }
+    .topline-mark { width:9px; height:9px; border-radius:3px; background:var(--blue); transform:rotate(45deg); }
+    .card { overflow:hidden; background:var(--paper); border:1px solid rgba(226,232,240,.9); border-radius:var(--radius); box-shadow:0 22px 65px rgba(16,24,40,.09); }
+    .hero { padding:36px 42px 30px; color:white; background:linear-gradient(118deg,#101827 0%,#182b4d 100%); position:relative; }
+    .hero:after { content:""; position:absolute; width:230px; height:230px; border:1px solid rgba(255,255,255,.10); border-radius:50%; right:-75px; top:-120px; box-shadow:0 0 0 28px rgba(255,255,255,.025),0 0 0 58px rgba(255,255,255,.02); pointer-events:none; }
+    .eyebrow { color:#a9bbff; font-size:12px; font-weight:750; letter-spacing:.13em; text-transform:uppercase; margin-bottom:10px; }
+    h1 { margin:0; max-width:580px; font-size:clamp(27px,4vw,36px); line-height:1.15; letter-spacing:-.035em; }
+    .intro { max-width:590px; margin:13px 0 0; color:#c6d0e0; font-size:15px; }
+    .form-wrap { padding:34px 42px 38px; }
+    .section-heading { margin:0 0 19px; font-size:15px; font-weight:750; letter-spacing:-.01em; }
+    .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px 16px; }
+    .field { min-width:0; }
+    .field.full { grid-column:1/-1; }
+    label { display:block; margin:0 0 7px; color:#344054; font-size:13px; font-weight:700; }
+    .required:after { content:" *"; color:#d92d20; }
     input, select, textarea {
-      width: 100%;
-      padding: 12px 14px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 1rem;
-      font-family: inherit;
-      background: #fff;
-      transition: border-color 0.2s, box-shadow 0.2s;
+      display:block; width:100%; min-height:48px; padding:12px 13px;
+      color:#172033; background:#fff; border:1px solid #d8dee8; border-radius:9px;
+      font:inherit; font-size:14px; outline:none; transition:border-color .16s, box-shadow .16s;
     }
-
-    input:focus, select:focus, textarea:focus {
-      outline: none;
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
-    }
-
-    textarea {
-      min-height: 120px;
-      resize: vertical;
-    }
-
-    .row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-    }
-
-    @media (max-width: 540px) {
-      .row {
-        grid-template-columns: 1fr;
-      }
-      .card {
-        padding: 28px 20px;
-      }
-    }
-
+    textarea { min-height:132px; resize:vertical; }
+    input::placeholder, textarea::placeholder { color:#98a2b3; }
+    input:focus, select:focus, textarea:focus { border-color:var(--blue); box-shadow:0 0 0 3px rgba(49,94,251,.12); }
+    .hint { margin:6px 0 0; color:#98a2b3; font-size:11px; }
+    .actions { margin-top:25px; }
     button {
-      width: 100%;
-      padding: 14px;
-      background: var(--primary);
-      color: white;
-      border: none;
-      border-radius: 8px;
-      font-size: 1rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.2s;
-      margin-top: 8px;
+      display:flex; align-items:center; justify-content:center; gap:10px; width:100%; min-height:52px;
+      padding:13px 18px; border:0; border-radius:10px; color:white; background:var(--blue);
+      font:inherit; font-size:14px; font-weight:750; cursor:pointer; transition:background .16s,transform .16s,opacity .16s;
     }
-
-    button:hover:not(:disabled) {
-      background: var(--primary-dark);
-    }
-
-    button:disabled {
-      opacity: 0.7;
-      cursor: not-allowed;
-    }
-
-    .message {
-      margin-top: 20px;
-      padding: 14px 16px;
-      border-radius: 8px;
-      font-size: 0.95rem;
-      display: none;
-    }
-
-    .message.success {
-      background: #dcfce7;
-      color: var(--success);
-      border: 1px solid #bbf7d0;
-      display: block;
-    }
-
-    .message.error {
-      background: #fee2e2;
-      color: var(--error);
-      border: 1px solid #fecaca;
-      display: block;
-    }
-
-    .footer {
-      text-align: center;
-      margin-top: 24px;
-      color: var(--muted);
-      font-size: 0.85rem;
+    button:hover:not(:disabled) { background:var(--blue-dark); transform:translateY(-1px); }
+    button:disabled { opacity:.65; cursor:wait; }
+    .spinner { width:16px; height:16px; border:2px solid rgba(255,255,255,.4); border-top-color:#fff; border-radius:50%; animation:spin .7s linear infinite; display:none; }
+    button.loading .spinner { display:block; }
+    @keyframes spin { to { transform:rotate(360deg); } }
+    .message { display:none; margin-top:17px; padding:13px 15px; border-radius:9px; font-size:13px; }
+    .message.show { display:block; }
+    .message.success { color:var(--green); background:var(--green-bg); border:1px solid #abefc6; }
+    .message.pending { color:var(--amber); background:var(--amber-bg); border:1px solid #fedf89; }
+    .message.error { color:var(--red); background:var(--red-bg); border:1px solid #fecdca; }
+    .privacy { display:flex; gap:9px; align-items:flex-start; margin-top:17px; color:#667085; font-size:11px; }
+    .privacy svg { flex:none; margin-top:1px; }
+    .footer { padding:17px 20px 22px; color:#7b8494; text-align:center; font-size:12px; }
+    .footer strong { color:#475467; font-weight:650; }
+    @media (max-width:620px) {
+      body { padding:18px 12px; }
+      .hero { padding:29px 23px 25px; }
+      .form-wrap { padding:26px 22px 28px; }
+      .grid { grid-template-columns:1fr; gap:15px; }
+      .field.full { grid-column:auto; }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="card">
-      <h1>Software Production Inquiry</h1>
-      <p class="subtitle">Tell us about your project and we’ll get back to you shortly.</p>
+  <main class="shell">
+    <div class="topline"><span class="topline-mark"></span> Project enquiry</div>
+    <section class="card" aria-labelledby="page-title">
+      <header class="hero">
+        <div class="eyebrow">Let's build something useful</div>
+        <h1 id="page-title">Tell us about your software project.</h1>
+        <p class="intro">Share a few details about your idea, goals and timeline. We'll review your requirements and get back to you.</p>
+      </header>
 
-      <form id="inquiryForm">
-        <div class="row">
-          <div class="form-group">
-            <label class="required" for="name">Full Name</label>
-            <input type="text" id="name" name="name" required placeholder="John Doe" />
+      <div class="form-wrap">
+        <h2 class="section-heading">Your project details</h2>
+        <form id="inquiryForm">
+          <div class="grid">
+            <div class="field">
+              <label class="required" for="name">Full name</label>
+              <input id="name" name="name" type="text" autocomplete="name" placeholder="Your name" maxlength="100" required>
+            </div>
+            <div class="field">
+              <label class="required" for="email">Email address</label>
+              <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" maxlength="160" required>
+            </div>
+            <div class="field">
+              <label for="phone">Phone number</label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+91 98765 43210" maxlength="30">
+            </div>
+            <div class="field">
+              <label for="company">Company / organization</label>
+              <input id="company" name="company" type="text" autocomplete="organization" placeholder="Company name (optional)" maxlength="150">
+            </div>
+            <div class="field full">
+              <label class="required" for="projectType">What would you like to build?</label>
+              <select id="projectType" name="projectType" required>
+                <option value="">Select a project type</option>
+                <option>Web Application</option>
+                <option>Mobile App (Android/iOS)</option>
+                <option>SaaS Product</option>
+                <option>Custom Software</option>
+                <option>API / Backend Development</option>
+                <option>UI/UX Design + Development</option>
+                <option>Maintenance / Support</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label class="required" for="description">Project description</label>
+              <textarea id="description" name="description" placeholder="Describe your idea, the problem you want to solve, important features and who will use it..." maxlength="5000" required></textarea>
+              <p class="hint">A little detail helps us understand your requirements.</p>
+            </div>
+            <div class="field">
+              <label for="budget">Estimated budget</label>
+              <select id="budget" name="budget">
+                <option value="">Select a budget range</option>
+                <option>Under ₹50,000</option>
+                <option>₹50,000 – ₹1.5 Lakh</option>
+                <option>₹1.5 Lakh – ₹5 Lakh</option>
+                <option>₹5 Lakh – ₹15 Lakh</option>
+                <option>Above ₹15 Lakh</option>
+                <option>Not sure yet</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="timeline">Expected timeline</label>
+              <select id="timeline" name="timeline">
+                <option value="">Select a timeline</option>
+                <option>ASAP (1–4 weeks)</option>
+                <option>1–2 months</option>
+                <option>2–4 months</option>
+                <option>4–6 months</option>
+                <option>Flexible</option>
+              </select>
+            </div>
           </div>
-          <div class="form-group">
-            <label class="required" for="email">Email</label>
-            <input type="email" id="email" name="email" required placeholder="john@company.com" />
+
+          <div class="actions">
+            <button type="submit" id="submitBtn">
+              <span class="spinner" aria-hidden="true"></span>
+              <span class="button-label">Send project inquiry</span>
+              <span aria-hidden="true">→</span>
+            </button>
           </div>
-        </div>
-
-        <div class="row">
-          <div class="form-group">
-            <label for="phone">Phone</label>
-            <input type="tel" id="phone" name="phone" placeholder="+91 98765 43210" />
+          <div id="message" class="message" role="status" aria-live="polite"></div>
+          <div class="privacy">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 19 6v5c0 4.5-2.8 8-7 10-4.2-2-7-5.5-7-10V6l7-3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Your information is used only to review and respond to this project inquiry.
           </div>
-          <div class="form-group">
-            <label for="company">Company / Organization</label>
-            <input type="text" id="company" name="company" placeholder="Optional" />
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label class="required" for="projectType">Project Type</label>
-          <select id="projectType" name="projectType" required>
-            <option value="">Select project type</option>
-            <option value="Web Application">Web Application</option>
-            <option value="Mobile App (Android/iOS)">Mobile App (Android/iOS)</option>
-            <option value="SaaS Product">SaaS Product</option>
-            <option value="Custom Software">Custom Software</option>
-            <option value="API / Backend Development">API / Backend Development</option>
-            <option value="UI/UX Design + Development">UI/UX Design + Development</option>
-            <option value="Maintenance / Support">Maintenance / Support</option>
-            <option value="Other">Other</option>
-          </select>
-        </div>
-
-        <div class="form-group">
-          <label class="required" for="description">Project Description</label>
-          <textarea id="description" name="description" required placeholder="Briefly describe what you need, key features, target users, etc."></textarea>
-        </div>
-
-        <div class="row">
-          <div class="form-group">
-            <label for="budget">Estimated Budget</label>
-            <select id="budget" name="budget">
-              <option value="">Select range</option>
-              <option value="Under ₹50,000">Under ₹50,000</option>
-              <option value="₹50,000 – ₹1.5 Lakh">₹50,000 – ₹1.5 Lakh</option>
-              <option value="₹1.5 Lakh – ₹5 Lakh">₹1.5 Lakh – ₹5 Lakh</option>
-              <option value="₹5 Lakh – ₹15 Lakh">₹5 Lakh – ₹15 Lakh</option>
-              <option value="Above ₹15 Lakh">Above ₹15 Lakh</option>
-              <option value="Not sure yet">Not sure yet</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="timeline">Expected Timeline</label>
-            <select id="timeline" name="timeline">
-              <option value="">Select timeline</option>
-              <option value="ASAP (1–4 weeks)">ASAP (1–4 weeks)</option>
-              <option value="1–2 months">1–2 months</option>
-              <option value="2–4 months">2–4 months</option>
-              <option value="4–6 months">4–6 months</option>
-              <option value="Flexible">Flexible</option>
-            </select>
-          </div>
-        </div>
-
-        <button type="submit" id="submitBtn">Submit Inquiry</button>
-      </form>
-
-      <div id="message" class="message"></div>
-    </div>
-
-    <p class="footer">We typically respond within 24–48 hours.</p>
-  </div>
+        </form>
+      </div>
+    </section>
+    <footer class="footer">We aim to respond within <strong>24–48 hours</strong>.</footer>
+  </main>
 
   <script>
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwK1goJlzQGgh22CudIlR5zR0nrnQtcnq_K6RuWhNhEnpczz4IZvgrNFK-NbZ5cGrFr2w/exec"; // ← Replace this
+    // Google Apps Script Web App URL
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwK1goJlzQGgh22CudIlR5zR0nrnQtcnq_K6RuWhNhEnpczz4IZvgrNFK-NbZ5cGrFr2w/exec";
 
     const form = document.getElementById("inquiryForm");
     const submitBtn = document.getElementById("submitBtn");
+    const buttonLabel = submitBtn.querySelector(".button-label");
     const messageEl = document.getElementById("message");
 
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
+    function showMessage(type, text) {
+      messageEl.className = "message show " + type;
+      messageEl.textContent = text;
+    }
 
-      submitBtn.disabled = true;
-      submitBtn.textContent = "Sending...";
-      messageEl.className = "message";
-      messageEl.style.display = "none";
+    function setLoading(loading) {
+      submitBtn.disabled = loading;
+      submitBtn.classList.toggle("loading", loading);
+      buttonLabel.textContent = loading ? "Sending inquiry..." : "Send project inquiry";
+    }
 
-      const formData = {
-        name: form.name.value.trim(),
-        email: form.email.value.trim(),
-        phone: form.phone.value.trim(),
-        company: form.company.value.trim(),
-        projectType: form.projectType.value,
-        description: form.description.value.trim(),
-        budget: form.budget.value,
-        timeline: form.timeline.value,
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      if (!form.reportValidity()) return;
+
+      const fields = form.elements;
+      const payload = {
+        name: fields.namedItem("name").value.trim(),
+        email: fields.namedItem("email").value.trim(),
+        phone: fields.namedItem("phone").value.trim(),
+        company: fields.namedItem("company").value.trim(),
+        projectType: fields.namedItem("projectType").value,
+        description: fields.namedItem("description").value.trim(),
+        budget: fields.namedItem("budget").value,
+        timeline: fields.namedItem("timeline").value,
         source: "GitHub Pages"
       };
 
+      if (!payload.name || !payload.email || !payload.projectType || !payload.description) {
+        showMessage("error", "Please complete all required fields.");
+        return;
+      }
+
+      setLoading(true);
+      messageEl.className = "message";
+
       try {
-        const response = await fetch(SCRIPT_URL, {
+        // Apps Script accepts this JSON body as e.postData.contents.
+        // no-cors means the browser cannot read the response, so we do NOT
+        // claim that the spreadsheet write has been confirmed.
+        await fetch(SCRIPT_URL, {
           method: "POST",
-          mode: "no-cors", // Required for Google Apps Script
-          headers: {
-            "Content-Type": "text/plain;charset=utf-8"
-          },
-          body: JSON.stringify(formData)
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
         });
 
-        // With no-cors we can't read the response, so we assume success
-        // if no network error occurred
-        messageEl.textContent = "Thank you! Your inquiry has been submitted successfully. We’ll get back to you soon.";
-        messageEl.className = "message success";
+        showMessage(
+          "pending",
+          "Your inquiry request has been sent. This browser cannot verify the Google Sheets response, so please check your email or the Inquiries sheet before submitting it again."
+        );
         form.reset();
-
       } catch (error) {
-        messageEl.textContent = "Something went wrong. Please try again or email us directly.";
-        messageEl.className = "message error";
-        console.error(error);
+        console.error("Inquiry submission failed:", error);
+        showMessage(
+          "error",
+          "We couldn't send your inquiry due to a network error. Please try again, or contact us directly."
+        );
       } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = "Submit Inquiry";
+        setLoading(false);
       }
     });
   </script>
